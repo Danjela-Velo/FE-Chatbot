@@ -524,7 +524,10 @@ for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
 
-        st.markdown(message["content"])
+        st.markdown(
+    message["content"].replace("\\<br>", "\n").replace("<br>", "\n"),
+    unsafe_allow_html=False
+)
 
         if message["role"] == "assistant":
             display_sources(message.get("sources", []))
@@ -563,7 +566,9 @@ if question:
                 answer = result["answer"]
                 sources = result["sources"]
 
-                st.markdown(answer)
+                answer = answer.replace("\\<br>", "\n").replace("<br>", "\n")
+
+st.markdown(answer, unsafe_allow_html=False)
                 display_sources(sources)
 
                 st.session_state.messages.append({
