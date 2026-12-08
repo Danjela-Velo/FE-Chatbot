@@ -551,12 +551,12 @@ if question:
     with st.chat_message("user"):
         st.markdown(question)
 
+    
     with st.chat_message("assistant"):
 
         with st.spinner("Po kërkoj informacionin..."):
 
             try:
-
                 result = rag_chat(
                     question,
                     vectorstore,
@@ -566,9 +566,9 @@ if question:
                 answer = result["answer"]
                 sources = result["sources"]
 
-                answer = answer.replace("\\<br>", "\n").replace("<br>", "\n")
+                answer = answer.replace("\\<br>", "<br>").replace("<br />", "<br>")
 
-st.markdown(answer, unsafe_allow_html=False)
+                st.markdown(answer, unsafe_allow_html=True)
                 display_sources(sources)
 
                 st.session_state.messages.append({
@@ -585,5 +585,6 @@ st.markdown(answer, unsafe_allow_html=False)
                 )
 
                 st.exception(e)
+
 
 
